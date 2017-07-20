@@ -8,7 +8,7 @@ the universal document converter [Pandoc](http://pandoc.org/),
 [Roxygen2](https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html) documentation, 
 and much more. 
 
-This package was developed for Tufts University's [Office of Institutional Research and Evaluation](http://provost.tufts.edu/institutionalresearch/). 
+This package was developed for Tufts University's [Office of Institutional Research and Evaluation](http://provost.tufts.edu/institutionalresearch/) by Christian Testa. 
 Anyone is welcome to use it.
 
 ![A slideshow of the QualtricsTools web app](https://github.com/ctesta01/QualtricsTools/blob/master/pics/animation.gif?raw=true)
@@ -20,7 +20,7 @@ Before installing, you must install [R or Rstudio](https://www.rstudio.com/),
 and [Pandoc](http://pandoc.org/). For Rtools with Windows, 
 [please make sure Rtools is added to the `Path` environment variable](http://stackoverflow.com/a/29480538/3161979). You need to `install.packages('devtools')` or have already installed the devtools package in R. After installing each of the prerequisites, to install QualtricsTools run the following in R:
 
-    devtools::install_github("ctesta01/QualtricsTools")
+    devtools::install_github("emmamorgan-tufts/QualtricsTools")
     
 The QualtricsTools package includes a suite of functions to help you analyze Qualtrics data in R. Most of the package can be used on the command line in R. However, the simplest way to create basic reports of your Qualtrics data is to use the QualtricsTools Shiny app. The app includes an interactive user-friendly interface that lets you select your survey and data file, and generate reports (frequencies for closed-ended questions and compiled text responses for open-ended questions) for the entire respondent group and/or subgroups. 
 
@@ -30,7 +30,7 @@ To run the Shiny app, load the package and then call the app() function.
     app()
 
 The QualtricsTools Shiny app should now be running! Enjoy. To update your version of QualtricsTools
-to the most recent version, run `devtools::install_github("ctesta01/QualtricsTools")` again.
+to the most recent version, run `devtools::install_github("emmamorgan-tufts/QualtricsTools")` again.
 
 ## Most Useful Functions
 
