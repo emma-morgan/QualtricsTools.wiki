@@ -1,6 +1,6 @@
 This page is to show the results of some different features available in the QualtricsTools package. Those results can roughly be categorized into three categories: the output of the Shiny app, the output from reshaping the respondents, and the output from splitting the respondents. 
 
-#### [Shiny App](https://github.com/ctesta01/QualtricsTools/wiki/The-Shiny-Web-Application)
+#### [Shiny App](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/The-Shiny-Web-Application)
 
 The Shiny app allows a user to download four results documents. 
 
@@ -21,7 +21,7 @@ Text Appendices:
 Display Logic:
 ![display logic docx](https://i.imgur.com/XzAk0bi.png)
 
-#### [Reshaping Respondents](https://github.com/ctesta01/QualtricsTools/wiki/Reshaping-Responses-for-Tableau)
+#### [Reshaping Respondents](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/Reshaping-Responses-for-Tableau)
 
 The reshaping functions in the QualtricsTools package allow a user to convert the response data from the format Qualtrics provides it in, which gives little to no context to each answer, into long and lean data that gives a raw response and coded response for each respondent's answer to each question. The long and lean data format also allows for opportunity to merge in additional data, such as panel data and a question dictionary. 
 
@@ -34,7 +34,7 @@ Question Dictionary:
 Panel Data:
 ![panel data](https://i.imgur.com/KyxPc0d.png)
 
-#### [Splitting Respondents](https://github.com/ctesta01/QualtricsTools/wiki/Splitting-Respondents-into-Multiple-Reports)
+#### [Splitting Respondents](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/Splitting-Respondents-into-Multiple-Reports)
 
 The `splitting_respondents()` function allows a user to split the respondents into different subsets based on the values in a specified column. Using this, respondents can be split into different demographic groups, or different kinds of survey respondents. 
 

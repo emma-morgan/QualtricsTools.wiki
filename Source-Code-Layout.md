@@ -1,7 +1,7 @@
 
 # Top Level Files
 
-These are the source code files which are contained in the [R/](https://github.com/ctesta01/QualtricsTools/tree/master/R) folder. Each of the files and its contents are described below.
+These are the source code files which are contained in the [R/](https://github.com/emmamorgan-tufts/QualtricsTools/tree/master/R) folder. Each of the files and its contents are described below.
 
   - [`comment_coding.R`](#comment_codingr)
   - [`data.R`](#datar)
@@ -33,7 +33,7 @@ of the generated report.
 ## data.R
 
 This file does not contain any functions, but rather provides the names 
-of the data files which should be imported from the [data/](https://github.com/ctesta01/QualtricsTools/tree/master/data) folder. This includes some sample data
+of the data files which should be imported from the [data/](https://github.com/emmamorgan-tufts/QualtricsTools/tree/master/data) folder. This includes some sample data
 for testing.
 
 ## helper_functions.R

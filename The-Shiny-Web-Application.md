@@ -18,11 +18,11 @@ code for the server and user-interface (UI) below.
   * [The Shiny Server](#the-shiny-server)
   * [The Shiny UI](#the-shiny-ui)
 
-The code for the Shiny app is in [/inst/shiny/](https://github.com/ctesta01/QualtricsTools/tree/master/inst/shiny). 
+The code for the Shiny app is in [/inst/shiny/](https://github.com/emmamorgan-tufts/QualtricsTools/tree/master/inst/shiny). 
 
 # Explaining the Shiny App Components
 
-![Gif of All App Views](https://github.com/ctesta01/QualtricsTools/blob/master/pics/animation.gif?raw=true)
+![Gif of All App Views](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/animation.gif?raw=true)
 
 The QualtricsTools app is composed primarily of four components: 
 the sidebar, the processed results, the include/exclude responses
@@ -55,7 +55,7 @@ text appendices, and display logic.
 
 ### Results Tables
 
-![Results Tables](https://github.com/ctesta01/QualtricsTools/blob/master/pics/results%20tables.png?raw=true)
+![Results Tables](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/results%20tables.png?raw=true)
 
 The results tables list for each question how the respondents are broken down across each type of response to the question. 
 
@@ -69,7 +69,7 @@ Each results table lists the choices that were available to survey respondents, 
 
 ### Question Dictionary
 
-![Question Dictionary](https://github.com/ctesta01/QualtricsTools/blob/master/pics/question%20dictionary.png?raw=true)
+![Question Dictionary](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/question%20dictionary.png?raw=true)
 
 The question dictionary lists each response column, the data export tag of the question it corresponds to, the question stem and question choice, the question types, and the response type. 
 
@@ -79,20 +79,20 @@ The response type describes how the respondent interacts with the question, and 
 
 ### Text Appendices
 
-![Text Appendices](https://github.com/ctesta01/QualtricsTools/blob/master/pics/text%20appendices.png?raw=true)
+![Text Appendices](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/text%20appendices.png?raw=true)
 
 Each text appendix is accompanied by a header that provides it an alphabetic enumeration, the question text, a note indicating that the responses are unedited, and the number of respondents. 
 
 
 ### Display Logic
 
-![Display Logic](https://github.com/ctesta01/QualtricsTools/blob/master/pics/display%20logic.png?raw=true)
+![Display Logic](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/display%20logic.png?raw=true)
 
 For each question, if it has display logic, this panel details how the display logic affects how a respondent views the survey or parts of the survey. 
 
 ## Include/Exclude Responses
 
-![Include/Exclude Responses](https://github.com/ctesta01/QualtricsTools/blob/master/pics/include%20exclude%20questions.png?raw=true)
+![Include/Exclude Responses](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/include%20exclude%20questions.png?raw=true)
 
 Users are able to specify which exact questions they would like to appear in the processed results, including the output results tables, text appendices, 
 etc. This is useful for excluding questions which are not intended for reporting purposes, like gathered browser information, or sensitive data not
@@ -101,7 +101,7 @@ made take effect.
 
 ## More Options
 
-![More Options](https://github.com/ctesta01/QualtricsTools/blob/master/pics/more%20options.png?raw=true)
+![More Options](https://github.com/emmamorgan-tufts/QualtricsTools/blob/master/pics/more%20options.png?raw=true)
 
 ### Downloads
 

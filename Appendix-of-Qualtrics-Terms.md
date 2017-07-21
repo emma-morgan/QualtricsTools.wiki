@@ -17,7 +17,7 @@ Data Export Tags are the user defined names for each question. You can edit them
 
 ---
 ### Recode Values
-Recode Values are the naming that a user can assign to part of a question. In most cases, Recode Values are numerical, and are used both as a question part's representative in response column headers and in the response data entries. If you want to see more specific examples of how recode values can be used, please feel free to check out [my gist of recode values examples by question type](https://gist.github.com/ctesta01/9763dc35eee5301feb30c4fbfce6d2a0)
+Recode Values are the naming that a user can assign to part of a question. In most cases, Recode Values are numerical, and are used both as a question part's representative in response column headers and in the response data entries. If you want to see more specific examples of how recode values can be used, please feel free to check out [Christian's gist of recode values examples by question type](https://gist.github.com/ctesta01/9763dc35eee5301feb30c4fbfce6d2a0)
 
 [[http://i.imgur.com/80iKEqS.png | width=400px]]
 
