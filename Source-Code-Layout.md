@@ -28,7 +28,6 @@ of the generated report.
   - `format_and_split_comment_sheets`
   - `insert_coded_comments`
   - `insert_split_survey_comments`
-  - `generate_split_coded_comments`
 
 ## data.R
 
@@ -46,7 +45,7 @@ encounter. Functions such as `question_from_response_column`, `find_question`,
 which lookup values or indices corresponding to their inputs and are relied
 upon in the application to find where data should be sourced from or inserted into. 
 
-  - `list_of_rows_to_df`
+  - `repath`
   - `question_from_response_column`
   - `choice_text_from_question`
   - `app`
@@ -59,6 +58,13 @@ upon in the application to find where data should be sourced from or inserted in
   - `number_of_blocks`
   - `questions_from_blocks`
   - `flow_from_survey`
+  - `get_setup_in_environment`
+  - `make_results_tables`
+  - `make_text_appendices`
+  - `make_coded_comments`
+  - `make_split_results_tables`
+  - `make_split_text_appendices`
+  - `make_split_coded_comments`
 
 
 ## html_results.R
@@ -79,6 +85,7 @@ functions in this file, and they produce the Results Tables, Text Appendices, an
   - `table_no_respondents`
   - `table_text_entry`
   - `table_non_text_entry`
+  - `table_mcsa_multitext`
 
 ## loading_results.R
 
@@ -176,11 +183,14 @@ as well as logic which dictates how the frequencies for each response should be 
 Finally, the results of gathering this data are then tabled in a data frame which is returned.
 
   - `percent0`
+  - `which_choices_have_text_entry`
+  - `question_variable_to_choice_text`
   - `mc_single_answer_results`
   - `mc_multiple_answer_results`
   - `matrix_single_answer_results`
   - `matrix_multiple_answer_results`
   - `rename_choices`
+  - `process_question_results`
   - `generate_results`
 
 
