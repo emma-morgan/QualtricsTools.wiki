@@ -71,10 +71,10 @@ upon in the application to find where data should be sourced from or inserted in
 
 The QualtricsTools application builds reports in HTML before rendering them 
 into other formats with Pandoc. The functions contained in this file are those
-which help in rendering the HTML reports seen in the Shiny app. `tabelize_blocks`, `text_appendices_table`, and `tabelize_display_logic` are the most critical
+which help in rendering the HTML reports seen in the Shiny app. `create_html_results_tables`, `text_appendices_table`, and `tabelize_display_logic` are the most critical
 functions in this file, and they produce the Results Tables, Text Appendices, and Survey Logic reports. 
 
-  - `tabelize_blocks`
+  - `create_html_results_tables`
   - `question_description`
   - `has_display_logic`
   - `text_appendices_table`
@@ -141,7 +141,7 @@ and others handle extracting this data and integrating it into single lists
 which contain, for example, all blocks with all questions inserted into them,
 or all questions in a list with nothing else. 
 
-  - `get_coded_questions_and_blocks`
+  - `get_reorganized_questions_and_blocks`
   - `blocks_from_survey`
   - `notes_from_survey`
   - `insert_notes_into_questions`

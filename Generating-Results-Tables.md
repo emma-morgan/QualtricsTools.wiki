@@ -42,7 +42,7 @@ get_setup(
 # Output Formatted Report
 output_dir = 'C:/Users/oirera01/Desktop/'
 html_2_pandoc(
-  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks, flow)), 
+  html=c(blocks_header_to_html(blocks), create_html_results_tables(blocks, flow)), 
   file_name='sample survey results tables.docx',
   output_dir=output_dir
 )
@@ -78,7 +78,7 @@ flow <- flow_from_survey(survey)
 
 output_dir = 'C:/Users/oirera01/Desktop/'
 html_2_pandoc(
-  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks, flow)), 
+  html=c(blocks_header_to_html(blocks), create_html_results_tables(blocks, flow)), 
   file_name='sample survey results tables.docx',
   output_dir=output_dir
 )

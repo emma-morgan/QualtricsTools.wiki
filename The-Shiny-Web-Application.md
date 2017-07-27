@@ -137,7 +137,7 @@ A server is a protocol for responding to requests. All kinds of servers are buil
 The reactive blocks included in the server are as follows.
 
 - `survey_and_responses` is the block which handles the reactive loading of the survey data and the csv data. It returns a list with three elements: the survey, the responses, and the original first rows. 
-- `processed_question_and_blocks` uses `get_coded_questions_and_blocks` to insert response data into each question as well as to insert the questions into each block.
+- `processed_question_and_blocks` uses `get_reorganized_questions_and_blocks` to insert response data into each question as well as to insert the questions into each block.
 - `split_col_responses` creates an additional column over which the application may split respondents if the user chooses to split the reports by response data. 
 - `split_blocks` uses the `split_col_responses` output to create separate blocks lists where each contains split responses. 
 - `choose_split_block` processes the input choice for which set of split responses to examine in the Shiny app. 

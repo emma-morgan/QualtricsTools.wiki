@@ -64,7 +64,7 @@ for (i in 1:length(split_blocks)) {
   
   # generating split results tables
   html_2_pandoc(html = c(blocks_header_to_html(split_block), 
-                         tabelize_blocks(split_block)), 
+                         create_html_results_tables(split_block)), 
                 file_name = paste0('results tables ', i, '.docx'),
                 output_dir = output_dir)
   
@@ -105,7 +105,7 @@ output_dir <- choose.dir()
 for (i in 1:length(split_blocks)) {
   split_block <- split_blocks[[i]]
   html_2_pandoc(html = c(blocks_header_to_html(split_block), 
-                         tabelize_blocks(split_block)), 
+                         create_html_results_tables(split_block)), 
                 file_name = paste0('results tables ', i, '.docx'),
                 output_dir = output_dir)
 }
