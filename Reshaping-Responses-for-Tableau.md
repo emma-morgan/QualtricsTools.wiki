@@ -7,7 +7,7 @@ Here we demonstrate two different ways to write the output, into CSV files and i
 library(QualtricsTools)
 get_setup(headerrows=3)
 lean_dict <- lean_responses(blocks, responses)
-qdict <- create_response_column_dictionary(blocks, flow_from_survey(survey), original_first_rows[1,])
+qdict <- create_response_column_dictionary(blocks, original_first_rows[1,], flow_from_survey(survey))
 panel_df <- create_panel_data(c("V10", "q1_favorite"), responses, lean_dict, qdict)
 
 # Here we use fwrite over write.csv because fwrite takes advantage of a 
