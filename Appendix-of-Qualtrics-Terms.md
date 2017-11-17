@@ -1,13 +1,13 @@
 # Appendix
 ### Legacy and Insights Data
 
-Below, I am showing the process for exporting data in the Insights platform for use with the QualtricsTools package. In Insights, you should export a CSV complete data set with the "use legacy View Results format" box unchecked to get Insights-formatted data. If the box is checked, or you are using the legacy platform, you will get legacy formatted data. 
+Below, I am showing the process for exporting data in the updated Qualtrics platform for use with the QualtricsTools package. You should use the Legacy Exporter to export a CSV complete data set with the "use legacy View Results format" box unchecked to get correctly formatted data. If the box is checked, or you are using the legacy platform, you will get legacy formatted data. 
 
 [[http://i.imgur.com/Csydpki.png | width=200px]]
 
-[[http://i.imgur.com/DLSC2wc.png | width=400px]]
+[[http://i.imgur.com/YagncAr.png | width=400px]]
 
-[[http://i.imgur.com/aMus7uE.png | width=600px]]
+[[http://i.imgur.com/FmbJESA.png | width=500px]]
 
 ---
 ### Data Export Tags
