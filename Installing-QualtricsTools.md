@@ -5,7 +5,7 @@ and [Pandoc](http://pandoc.org/). For Rtools with Windows,
 [please make sure Rtools is added to the `Path` environment variable](http://stackoverflow.com/a/29480538/3161979). 
 After installing each of the prerequisites, to install QualtricsTools run the following in R:
 
-    devtools::install_github("emmamorgan-tufts/QualtricsTools")
+    devtools::install_github("emma-morgan/QualtricsTools")
     
 To run the Shiny app, load the package and then call the app() function.
 
@@ -13,4 +13,4 @@ To run the Shiny app, load the package and then call the app() function.
     QualtricsTools::app()
 
 The QualtricsTools Shiny app should now be running! Enjoy. To update your version of QualtricsTools
-to the most recent version, run `devtools::install_github("emmamorgan-tufts/QualtricsTools")` again.
+to the most recent version, run `devtools::install_github("emma-morgan/QualtricsTools")` again.
