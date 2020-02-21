@@ -1,4 +1,48 @@
-By breaking down the Qualtrics survey responses and survey file and reintegrating them, while we have the data available in R we are able to merge in externally provided or constructed data to supplement our reports. For the OIRE the supplemental information included in our reports usually includes categorization and frequency breakdowns among these categories of text responses to a given question. The "coded comments" data comes in as CSV files which have the following standardized structure:
+## Comment coding with NVivo export files.
+
+OIR adds value to survey reports through comment coding. Research Analysts and Research Assistants use NVivo to code comments to text entry questions. These coded comments are then tabled in survey reports to provide a summary of text responses. 
+
+The current comment coding appendix generation functions work with standard comment coding only. Integration with hierarchical comment coding is planned as a future development.
+
+### Exporting from NVivo for comment coding
+
+Comment coding data must be exported using the crosstab format. The functions described below are designed to work with the crosstab format and will not process correctly with other export types. All coded comment data should be exported to a folder. This folder contain ONLY coded comment export files.
+
+There are separate functions to created appendices with coded comments for an overall report and split reports. Both functions include arguments for the .qsf filepath, .csv filepath, and folder directory path containing the NVivo coded comment crosstab exports.
+
+```R
+library(QualtricsTools)
+
+make_coded_comments_NVivo (qsf_path,
+csv_path,
+           headerrows,
+           sheets_dir,
+           output_dir,
+           filename = 'Text Appendices with Coded Comments.docx',
+           n_threshold = 15
+  )
+```
+
+Generating split coded comments requires similar arguments and will create a separate word document appendix for each value specified by the columns input to split_by.
+
+```R
+library(QualtricsTools)
+
+make_split_coded_comments_NVivo(qsf_path,
+           csv_path,
+           sheets_dir,
+           output_dir,
+           split_by,
+           n_threshold = 15,
+           headerrows)
+```
+
+
+## Comment coding with Filemaker export structure.
+
+At the time QualtricsTools was created, OIR had been using Filemaker for comment coding. Initial comment coding functions were designed to work with the Filemaker structure. These have been preserved in the package in the event that old reports are processed using the old comment coding export formats.
+
+By breaking down the Qualtrics survey responses and survey file and reintegrating them, while we have the data available in R we are able to merge in externally provided or constructed data to supplement our reports. OIR reports often include categorization and frequency breakdowns among these categories of text responses to a given question. The "coded comments" data comes in as CSV files which have the following standardized structure:
 
 ![Coded Comments Example](http://i.imgur.com/Oahr8tk.png)
 
