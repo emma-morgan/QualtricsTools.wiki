@@ -19,9 +19,9 @@ make_results_tables(output_dir='C:/Example/Path/Here/')
 ```R
 # Alternatively every argument can be made explicit.
 make_results_tables(qsf_path = 'C:/Example/Path/to/QSF_file.qsf',
-                    csv_path = 'C:/Example/path/to/CSV_file.csv',
+                    csv_path = 'C:/Example/Path/to/CSV_file.csv',
                     headerrows = 3, 
-                    output_dir = 'C:/Users/me/Desktop/',
+                    output_dir = 'C:/Example/Output Directory/Path/',
                     filename = 'Surveyname Results Tables.docx')
 ```
 
@@ -34,13 +34,13 @@ If you use `make_results_tables` before loading a survey, it will call `get_setu
 ```R
 # Import Survey Data
 get_setup(
-  qsf_path='C:/Users/oirera01/Desktop/Sample_Survey.qsf',
-  csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
+  qsf_path='C:/Example/Path/Sample_Survey.qsf',
+  csv_path='C:/Example/Path/Sample_Survey.csv',
   headerrows=3
 )
 
 # Output Formatted Report
-output_dir = 'C:/Users/oirera01/Desktop/'
+output_dir = 'C:/Example/Output Directory/Path/'
 html_2_pandoc(
   html=c(blocks_header_to_html(blocks), create_html_results_tables(blocks, flow)), 
   file_name='sample survey results tables.docx',
@@ -49,38 +49,6 @@ html_2_pandoc(
 ```
 
 ## Generating Results Tables without `get_setup`
-```R
-qsf_path = 'C:/Users/oirera01/Desktop/Sample_Survey.qsf'
-csv_path = 'C:/Users/oirera01/Desktop/Sample_Survey.csv'
-headerrows = 3 
 
-survey <- ask_for_qsf(qsf_path)
-responses <- ask_for_csv(csv_path, headerrows=headerrows)
-original_first_rows <- as.data.frame(responses[[2]])
-responses <- as.data.frame(responses[[1]])
-blocks <- blocks_from_survey(survey)
-questions <- questions_from_survey(survey)
-questions <- remove_trash_questions(questions, blocks)
-blocks <- remove_trash_blocks(blocks)
-questions_and_blocks <- split_side_by_sides(questions, blocks)
-questions <- questions_and_blocks[[1]]
-blocks <- questions_and_blocks[[2]]
-questions <- clean_question_text(questions)
-questions <- human_readable_qtype(questions)
-questions <- link_responses_to_questions(questions, responses, original_first_rows)
-questions <- generate_results(questions, original_first_rows)
-blocks <- questions_into_blocks(questions, blocks)
-blocks[['header']] <- c(paste0("Survey Name: ",
-                               survey[['SurveyEntry']][['SurveyName']]),
-                        paste0("Number of Respondents: ",
-                               nrow(responses)))
-flow <- flow_from_survey(survey)
-
-output_dir = 'C:/Users/oirera01/Desktop/'
-html_2_pandoc(
-  html=c(blocks_header_to_html(blocks), create_html_results_tables(blocks, flow)), 
-  file_name='sample survey results tables.docx',
-  output_dir=output_dir
-)
-```
+This is more advanced and not recommended if your primary objective is to make standard results tables or appendices. However, it can provide more flexibility and customization options. If you are interested in generating results tables without using get_setup, look at the steps make_results_tables and get_reorganized_questions_and_blocks to see the steps taken for setup and tabling HTML results.
 
