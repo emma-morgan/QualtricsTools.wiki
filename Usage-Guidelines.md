@@ -1,6 +1,6 @@
 There are different usage guidelines and requirements depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so please feel free to refer to the appendix included in this wiki.
 
-- [Guidelines for Legacy Exporter with unchecked legacy view results](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-insights)
+- [Guidelines for Legacy Exporter with unchecked legacy view results](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Guidelines#guidelines-for-legacy-exporter-with-unchecked-legacy-view-results)
 - [Guidelines for Legacy Exporter with checked legacy view results](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-legacy)
 
 We also have an [appendix of terms](https://github.com/emma-morgan/QualtricsTools/wiki/Appendix-of-Qualtrics-Terms) to help clarify any confusing vocabulary used below. 
