@@ -1,7 +1,9 @@
+Creating a Question Dictionary with QualtricsTools is a convenient way to view information about the questions in your survey based on how they are recorded in the Qualtrics .qsf. 
+
 ```R
 get_setup(
-  qsf_path='C:/Users/oirera01/Desktop/Sample_Survey.qsf',
-  csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
+  qsf_path='C:/Example Path to Survey/Sample_Survey.qsf',
+  csv_path='C:/Example Path to Survey/Sample_Survey.csv',
   headerrows=3
 )
 
