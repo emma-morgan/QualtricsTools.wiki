@@ -2,7 +2,7 @@
 Q: My results tables look wrong. What could be causing it?
 
 A: If you're generating them in the app, it could be that you've uploaded CSV data which does 
-not match the formatting indicated by the "Insights?" checkbox. If you're working on the 
+not match the formatting indicated by the "Unchecked legacy view results?" checkbox. If you're working on the 
 command line, I have made the mistake several times trying to generate reports without 
 keeping my global scope tidy. I recommend clearing the environment variables before 
 using QualtricsTools to generate a report.
@@ -27,12 +27,12 @@ Q: I need to clean my data, but I still want to be able to use QualtricsTools af
 
 A: Do not edit the column names of the responses CSV data. These are critical to how QualtricsTools pairs data from the QSF to the response data. However, you may 
 remove complete rows and columns of CSV data without affecting QualtricsTools' ability to process your survey, and 
-you may change responses as long as they are still valid responses to the provided question. Check out the [usage guide](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/Usage-Guidelines) to see more. 
+you may change responses as long as they are still valid responses to the provided question. Check out the [usage guide](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Guidelines) to see more. 
 
 
 Q: Qualtrics has many different ways to download data. Which format should I use if I want to use QualtricsTools on it?
 
-A: Right now, you can download Qualtrics Surveys only as QSF files. However, the data can be downloaded in many different formats. QualtricsTools only supports CSV data (but it does support CSV data from both Legacy and Insights). Check out the appendix in this [usage guide](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/Usage-Guidelines) to see more. 
+A: Right now, you can download Qualtrics Surveys only as QSF files. However, the data can be downloaded in many different formats. QualtricsTools only supports CSV data exported using the legacy exporter. We recommend that you export unchecking the option "legacy view results" for best results. This corresponds to the QualtricsTools get_setup parameter option "headderrows = 3". Check out the appendix in this [usage guide](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Guidelines) to see more. 
 
 
 Q: When trying to export to xlsx or reshaping my data to lean data, R is unable to find 
