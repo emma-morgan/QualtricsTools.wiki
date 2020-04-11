@@ -1,9 +1,9 @@
 To create text appendices in one step:
 ```R
-make_text_appendices(qsf_path='C:/Users/oirera01/Desktop/Sample_Survey.qsf',
-                     csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
+make_text_appendices(qsf_path='C:/Example/Path/Sample_Survey.qsf',
+                     csv_path='C:/Example/Path/Sample_Survey.csv',
                      headerrows=3, 
-                     output_dir='C:/Users/oirera01/Desktop/Testing/',
+                     output_dir='C:/Example/Output Directory/Path/Testing/',
                      filename='Text Appendices.docx')
 ```
 
@@ -17,7 +17,7 @@ get_setup()
 
 # Without arguments, make_text_appendices defaults to loading the survey data 
 # from the global scope and defaults the filename to 'Text Appendices.docx'
-make_text_appendices(output_dir='C:/Users/oirera01/Desktop/Testing/')
+make_text_appendices(output_dir='C:/Example/Output Directory/Path/')
 ```
 
 To generate text appendices in a more hands-on way, one first creates the text appendices as HTML with 
@@ -29,12 +29,12 @@ do not define `flow`, and do not pass it as an argument to `text_appendices_tabl
 
 ```R
 get_setup(
-  qsf_path='C:/Users/oirera01/Desktop/Sample_Survey.qsf',
-  csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
+  qsf_path='C:/Example/Path/Sample_Survey.qsf',
+  csv_path='C:/Example/Path/Sample_Survey.csv',
   headerrows=3
 )
 
-output_dir <- 'C:/Users/oirera01/Desktop/'
+output_dir <- 'C:/Example/Output Directory/Path/'
 
 html_2_pandoc(
   html=c(blocks_header_to_html(blocks),
