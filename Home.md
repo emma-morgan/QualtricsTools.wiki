@@ -62,7 +62,6 @@ documentation.
 
 - How do I use the app?
   - [The Shiny Web App](https://github.com/emma-morgan/QualtricsTools/wiki/The-Shiny-Web-Application#explaining-the-shiny-app-components)
-  - [Running the App](https://github.com/emma-morgan/QualtricsTools/wiki/Installing-and-Running-the-Shiny-App)
   - [Usage Guidelines](https://github.com/emma-morgan/QualtricsTools/wiki/Usage-Guidelines)
 - How do I use the R package?
   - [Generating Results Tables](https://github.com/emma-morgan/QualtricsTools/wiki/Generating-Results-Tables)
