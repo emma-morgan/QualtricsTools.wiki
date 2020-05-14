@@ -1,7 +1,10 @@
 # Appendix
-### Legacy and Insights Data
+### Data Types: Legacy Unchecked and Data Table
 
-Below, I am showing the process for exporting data in the updated Qualtrics platform for use with the QualtricsTools package. You should use the Legacy Exporter to export a CSV complete data set with the "use legacy View Results format" box unchecked to get correctly formatted data. If the box is checked, or you are using the legacy platform, you will get legacy formatted data. 
+Below, I am showing the process for exporting data in the updated Qualtrics platform for use with the QualtricsTools package. You should use the Legacy Exporter to export a CSV complete data set with the "use legacy View Results format" box unchecked to get correctly formatted data. If the box is checked, your data will download using an older format with only two header rows.
+
+Qualtrics now offers a Data Table export type. This is not currently supported to work with QualtricsTools.
+Please continue to use the legacy exporter with unchecked legacy view results.
 
 [[http://i.imgur.com/Csydpki.png | width=200px]]
 
