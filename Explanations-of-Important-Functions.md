@@ -17,10 +17,10 @@ Arguments:
 -  `csv_path,`
 -  `headerrows,`
 -  `already_loaded,`
--  `return_data`
+-  `return_data_as_list`
 -  `sample_data`
 
-`get_setup` serves multiple purposes: to interactively load Qualtrics survey data, to load survey data from specified paths, or to process survey data already loaded into the R environment. If qsf_path, csv_path, and headerrows are all passed directly as arguments, the files will be read in from those paths. If none of those are passed directly, the function will prompt the user to enter the number of headerrows and provide dialogue boxes for selecting the QSF and CSV files. If already_loaded=TRUE is passed to get_setup, then the `survey, `responses,` and `original_first_rows` will be read from the global scope. If `sample_data=TRUE` is passed to `get_setup`, 
+`get_setup` serves multiple purposes: to interactively load Qualtrics survey data, to load survey data from specified paths, or to process survey data already loaded into the R environment. If `qsf_path`, `csv_path`, and `headerrows` are all passed directly as arguments, the files will be read in from those paths. If none of those are passed directly, the function will prompt the user to enter the number of headerrows and provide dialogue boxes for selecting the QSF and CSV files. If `already_loaded=TRUE` is passed to `get_setup`, then the `survey`, `responses,` and `original_first_rows` will be read from the global scope. If `sample_data=TRUE` is passed to `get_setup`, 
 then sample survey data will be loaded. 
 
 The `get_setup` function then processes the survey and responses by running the following.
@@ -30,7 +30,7 @@ questions_and_blocks <- get_reorganized_questions_and_blocks(survey, responses, 
 ```
 This call to `get_reorganized_questions_and_blocks` does all the heavy lifting with respect to organizing the Qualtrics survey data into a format that can be processed by QualtricsTools. 
 
-If `return_data=FALSE` is passed to `get_setup`, or `return_data` is simply not specified, then the survey, questions, blocks, responses, original_first_rows, and flow will all be added to the global scope rather than returned directly. Conversely, if `return_data=TRUE` is passed to `get_setup` then the function will return a list constructed as follows. 
+If `return_data_as_list=FALSE` is passed to `get_setup` or is not specified, the survey, questions, blocks, responses, original_first_rows, and flow will all be added to the global scope rather than returned directly. Conversely, if `return_data_as_list=TRUE` is passed to `get_setup` then the function will return a list constructed as follows. 
 
 To learn more about global variables, scopes, and environments, check out either [this intro to R Environment and Scope](https://www.programiz.com/r-programming/environment-scope) or for the more technical and advanced usage, check out the [section on Environments in Hadley Wickham's Advanced R](http://adv-r.had.co.nz/Environments.html).
 
@@ -52,7 +52,7 @@ Arguments:
 - `responses,`
 - `original_first_rows`
 
-The `link_responses_to_questions` function is one which is called before nearly all others both in the web-app and in the `get_setup` or `get_reorganized_questions_and_blocks` functions. This function takes as arguments two data frames (`responses` and `original_first_rows`) and a list of questions. The questions are pulled out from the original QSF survey data using `questions_from_survey`, and trash questions are excluded, but they are not originally paired with the response data when the QSF data is imported as JSON into R. This function goes through the questions and pairs the relevant response columns to each question. 
+The `link_responses_to_questions` function is called early in the setup processes in both the web-app and `get_setup` or `get_reorganized_questions_and_blocks` functions within R. This function takes as arguments two data frames (`responses` and `original_first_rows`) and a list of questions. When using the command line setup, `responses` and `original_first_rows` are returned from `ask_for_csv()` function. Linking responses to questions happens after the questions are pulled from the JSON .qsf survey file and cleaned up to prepare for subsequent QualtricsTools functions. this function goes through the questions and pairs the relevant response columns from the response data frame to each question. This function returns a list of questions with "Responses" element added.
 
 Depending on whether or not the original_first_rows indicate Qualtrics response data with three header rows (unchecked legacy view results) or 2 (checked legacy view results, older style data export), either the 
 original first rows' contents is used (in the unchecked legacy view results case) or the response column names are used directly. 
@@ -68,7 +68,7 @@ Arguments:
 
 `get_reorganized_questions_and_blocks` is one of the first functions called by `get_setup()` because it combines the information that is contained separately in the csv data and the qsf data into questions and blocks which contain 
 the relevant information from each. The blocks start out in the qsf as lists of BlockElements, which reference QuestionIDs in the question BlockElements. This function inserts the actual questions from elsewhere in the QSF into this organized list of the blocks. Further, it takes the response data and through `link_responses_to_questions` it 
-inserts the relevant csv response columns into the correct questions. Throughout this process it is cleaning out trash questions and removing unsafe strings from the question text (like HTML), removing trash questions/blocks, and generally tidying up the data. Finally, it returns this list of blocks with questions and responses included in them, and it returns a list of questions including responses without any block structure. 
+inserts the relevant csv response columns into the correct questions. This process clean out trash questions/blocks, removes unsafe strings from the question text (like HTML), adds relevant User Notes, and generally tidyies up the data. Finally, it returns this list of blocks with questions and responses included in them, and it returns a list of questions including responses without any block structure. 
 
 
 ## `create_html_results_tables`

@@ -36,7 +36,7 @@ Panel Data:
 
 #### [Splitting Respondents](https://github.com/emmamorgan-tufts/QualtricsTools/wiki/Splitting-Respondents-into-Multiple-Reports)
 
-The `splitting_respondents()` function allows a user to split the respondents into different subsets based on the values in a specified column. Using this, respondents can be split into different demographic groups, or different kinds of survey respondents. 
+The `split_respondents()` function allows a user to split the respondents into different subsets based on the values in a specified column. Using this, respondents can be split into different demographic groups, or different kinds of survey respondents. 
 
 The headers in the images below reflect how the respondents are split by the `split_respondents()` function. 
 

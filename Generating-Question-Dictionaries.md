@@ -7,6 +7,6 @@ get_setup(
   headerrows=3
 )
 
-question_dictionary <- create_response_column_dictionary(blocks, flow_from_survey(survey), original_first_rows)
+question_dictionary <- create_response_column_dictionary(blocks, original_first_rows, flow_from_survey(survey))
 View(question_dictionary)
 ```

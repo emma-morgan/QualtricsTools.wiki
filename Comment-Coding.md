@@ -148,7 +148,7 @@ get_setup(qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
 
 # Exclude a particular question and reinsert it into the blocks
 questions[[1]][['qtSkip']] = TRUE
-blocks <- questions_into_blocks(questions, blocks)
+blocks <- insert_questions_into_blocks(questions, blocks)
 
 # Insert coded comments and render text appendices
 make_coded_comments(

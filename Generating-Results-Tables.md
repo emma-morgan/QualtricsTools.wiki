@@ -7,7 +7,7 @@ different ways to process results tables. Depending on the level of interactivit
 different methods will be better for each individual's needs. 
 
 The last example makes use of the Survey Flow. If you would like to avoid using it, simply 
-do not define `flow`, and do not pass it as an argument to `text_appendices_table`. 
+do not define `flow`, and do not pass it as an argument to `create_html_results_table`. 
 
 ## Generating with `make_results_tables`
 ```R
@@ -21,14 +21,14 @@ make_results_tables(output_dir='C:/Example/Path/Here/')
 make_results_tables(qsf_path = 'C:/Example/Path/to/QSF_file.qsf',
                     csv_path = 'C:/Example/Path/to/CSV_file.csv',
                     headerrows = 3, 
-                    output_dir = 'C:/Example/Output Directory/Path/',
+                    output_dir = 'C:/Example/Output Directory/Path',
                     filename = 'Surveyname Results Tables.docx')
 ```
 
 If `make_results_tables` is not passed a qsf_path, csv_path, and headerrows, it automatically pulls them from the global scope. This means that you may use `get_setup()` to import a survey, edit its questions and other details, and then use 
 `make_results_tables` after editing to render edited results tables. 
 
-If you use `make_results_tables` before loading a survey, it will call `get_setup`, and you can select your survey and response files.
+If you use `make_results_tables` before loading a survey without specifying a qsf_path and csv_path, you will be promoted to select your survey qsf and response file.
 
 ## Generating Results Tables with `get_setup`
 ```R
@@ -40,7 +40,7 @@ get_setup(
 )
 
 # Output Formatted Report
-output_dir = 'C:/Example/Output Directory/Path/'
+output_dir = 'C:/Example/Output Directory/Path'
 html_2_pandoc(
   html=c(blocks_header_to_html(blocks), create_html_results_tables(blocks, flow)), 
   file_name='sample survey results tables.docx',
