@@ -15,7 +15,8 @@ When a user uploads data exported from Qualtrics using the legacy exporter with 
 
 #### Small Things to Keep in Mind
 - Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
-- If you use negative Recode Values in matrix or multiple choice single answer questions, those answers will be treated as NA-type answers and will be tabled separately
+- If you use negative Recode Values in matrix or multiple choice single answer questions, those answers will be treated as NA-type answers and will be tabled separately. Multiple choice questions with negative recode values will be reformatted as matrix questions in order to table valid responses separately.
+- Responses must be exported with numeric values rather than choice text. QualtricsTools matches the numeric values to choice text when processing results.
 
 
 # Guidelines for Legacy Exporter with Checked Legacy View Results

@@ -5,12 +5,16 @@ If you have imported a survey in R and would like to poke around the results tab
 get_setup()
 
 # Take a look at Question 1's results table
-questions[[1]][['Table']]
+questions[[2]][['Table']]
 
 # Find a question by its Data Export Tag and 
 # take a look at its results
 i = find_question_index(exporttag = "q2_favorite")
+
 questions[[i]][['Table']]
+
+#Call a question by its export tag and take a look at the results
+questions[['q2_favorite']][['Table']]
 
 # The response data is also contained in a question,
 # and you may access it through 

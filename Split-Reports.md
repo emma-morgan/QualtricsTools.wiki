@@ -26,9 +26,8 @@ make_split_results_tables(
   qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
   csv_path = "C:/Example/Path/to/ResponseFile.csv",
   headerrows = 3,
-  output_dir = "C:/Example/Path/Output Testing/",
-  split_by = "column_name",
-  n_threshold = 15)
+  output_dir = "C:/Example/Path/Output Testing",
+  split_by = "column_name")
 ```
 
 ## Without Using `make_split_results_tables`
@@ -65,7 +64,7 @@ for (i in 1:length(split_blocks)) {
   # generating split results tables
   html_2_pandoc(html = c(blocks_header_to_html(split_block), 
                          create_html_results_tables(split_block)), 
-                file_name = paste0('results tables ', i, '.docx'),
+                file_name = paste0('results tables ', split_block[['split_group']], '.docx'),
                 output_dir = output_dir)
   
   # generating split text appendices
@@ -73,7 +72,7 @@ for (i in 1:length(split_blocks)) {
                          text_appendices_table(blocks, 
                                                original_first_rows,
                                                flow)),
-                file_name = paste0('text appendices ', i, '.docx'),
+                file_name = paste0('text appendices ', split_block[['split_group']], '.docx'),
                 output_dir = output_dir)
 }
 ```
@@ -106,7 +105,7 @@ for (i in 1:length(split_blocks)) {
   split_block <- split_blocks[[i]]
   html_2_pandoc(html = c(blocks_header_to_html(split_block), 
                          create_html_results_tables(split_block)), 
-                file_name = paste0('results tables ', i, '.docx'),
+                file_name = paste0('results tables ', split_block[["split_group"]], '.docx'),
                 output_dir = output_dir)
 }
 ```

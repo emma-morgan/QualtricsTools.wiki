@@ -4,22 +4,22 @@ code snippet produces results tables and text appendices without question one:
 
 ```R
 # Load your survey,
-# Or use get_setup(already_loaded=TRUE) in an empty environment to load a sample survey.
-get_setup()
+# Or use get_setup(sample_data =TRUE) in an empty environment to load a sample survey.
+get_setup(sample_data = TRUE)
 
 # We can use find_question_index to find the index of a question 
 # in the questions list, or we could reference questions[[7]][['qtSkip']] directly
 # to tag it for skipping. We could also look up the index of a 
 # question by using its QID through find_question_index_by_qid(questions, "QID1").
-questions[[find_question_index(questions, "Q1")]][['qtSkip']] <- TRUE
+questions[[find_question_index(questions, "q2_favorite")]][['qtSkip']] <- TRUE
 
 # We have to update the blocks, since the blocks are the structure everything is 
 # consolidated into before rendering results tables and text appendices.
 blocks <- questions_into_blocks(questions, blocks)
 
 # Output without QID1
-make_results_tables(output_dir='C:/Example/Path/Here/')
-make_text_appendices(output_dir='C:/Example/Path/Here/')
+make_results_tables(output_dir='C:/Example/Path/Here')
+make_text_appendices(output_dir='C:/Example/Path/Here')
 ```
 
 ## verbatimSkip
@@ -41,7 +41,7 @@ questions[[1]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # This output won't have any text entry questions.
-make_text_appendices(output_dir='C:/Example/Path/Here/')
+make_text_appendices(output_dir='C:/Example/Path/Here')
 ```
 
 For example, a potential application of verbatimSkip could be generating reports
@@ -51,6 +51,6 @@ get_setup()
 for (i in 1:length(questions)) questions[[i]][['verbatimSkip']] <- TRUE
 blocks <- questions_into_blocks(questions, blocks)
 make_coded_comments(
-  sheets_dir = "C:/Example/Path/to/Coded/Comment/Sheets/", 
-  output_dir = "C:/Example/Path/")
+  sheets_dir = "C:/Example/Path/to/Coded/Comment/Sheets", 
+  output_dir = "C:/Example/Path")
 ```

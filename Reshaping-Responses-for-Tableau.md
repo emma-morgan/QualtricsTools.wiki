@@ -27,7 +27,7 @@ fwrite(x = panel_df, file = "C:/Users/username/Desktop/panel_data.csv", row.name
 # each of these documents.
 if(!require('WriteXLS')) { install.packages('WriteXLS') } # Ensure WriteXLS is installed.    
 library(WriteXLS)    
-WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/oirera01/Documents/example_long_and_lean.xls")
+WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/username/Desktop/example_long_and_lean.xls")
 ```
 
 

@@ -22,7 +22,10 @@ of the generated report.
 
   - `directory_get_coded_comment_sheets`
   - `get_coded_comment_sheet`
-  - `format_coded_comments`
+  - `get_coded_comment_sheet_fmp`
+  - `get_coded_comment_sheet_NVivo`
+  - `format_coded_comments_fmp`
+  - `format_coded_comments_NVivo`
   - `format_coded_comment_sheets`
   - `merge_split_column_into_comment_sheet`
   - `format_and_split_comment_sheets`
@@ -32,7 +35,7 @@ of the generated report.
 ## data.R
 
 This file does not contain any functions, but rather provides the names 
-of the data files which should be imported from the [data/](https://github.com/emmamorgan-tufts/QualtricsTools/tree/master/data) folder. This includes some sample data
+of the data files which should be imported from the [data/](https://github.com/emma-morgan/QualtricsTools/tree/master/data) folder. This includes some sample data
 for testing.
 
 ## helper_functions.R
@@ -117,6 +120,8 @@ return boolean values indicating the type of a question provided as an argument.
 
   - `is_mc_multiple_answer`
   - `is_matrix_multiple_answer`
+  - `is_text_entry_numeric`
+  - `is_text_entry_appendix`
   - `is_mc_single_answer`
   - `is_matrix_single_answer`
   - `is_matrix_bipolar`
@@ -132,45 +137,43 @@ Qualtrics provides its survey and response data separately, as a QSF and CSV fil
 can be downloaded. However, the QualtricsTools application often needs the context of 
 the data which is included in both and therefore the following functions have been 
 built to reorganize and combine survey data into structures more usable in R. 
-Firstly, the response data is linked to its corresponding question with 
-`link_responses_to_questions`. Additionally, Qualtrics lists questions and 
-blocks as top level elements in the `SurveyElements` list in the QSF, and 
-then lists within the blocks the IDs of questions included in each block. 
-`blocks_from_survey`, `questions_from_survey`, `questions_into_blocks`,
-and others handle extracting this data and integrating it into single lists 
-which contain, for example, all blocks with all questions inserted into them,
+Information about survey questions and blocks are pulled from the `SurveyElements` 
+list in the Qualtrics QSF file 
+using `valid_questions_blocks_from_survey` and `add_question_detail`. 
+Response data is linked to its corresponding question with 
+`link_responses_to_questions`. Additional functions integrate the questions
+and blocks into single lists which contain, for example, 
+all blocks with all questions inserted into them,
 or all questions in a list with nothing else. 
 
   - `get_reorganized_questions_and_blocks`
-  - `blocks_from_survey`
-  - `notes_from_survey`
-  - `insert_notes_into_questions`
-  - `questions_from_survey`
-  - `remove_trash_questions`
-    - `delete_if_in_trash`
-  - `remove_trash_blocks`
-  - `link_responses_to_questions`
-  - `questions_into_blocks`
+  - `valid_questions_blocks_from_survey`
+  - `add_question_detail`
+  - `split_sbs_questions_blocks`
   - `clean_question_text`
-    - `remove_css_style`
-  - `clean_html`
-    - `clean_html_tags`
-    - `clean_html_entities`
-    - `clean_extra_whitespace`
-    - `clean_leading_whitespace`
-  - `human_readable_qtype`
-    - `create_qtype`
+  - `qtype_human`
+  - `note_text_from_survey`
+  - `insert_notes_into_questions`
+  - `insert_skiplogic_into_questions`
+  - `split_sbs_questions`
+  - `split_side_by_side_q`
+  - `split_block_elements`
+  - `insert_questions_into_block`
+  - `insert_questions_into_blocks`
+  - `link_responses_to_questions`
+  - `clean_html_and_css`
   - `create_question_dictionary`
     - `create_entry`
+    - `list_of_rows_to_df`
   - `uncodeable_question_dictionary`
   - `lean_responses`
     - `create_entry`
   - `answers_from_response_column`
-  - `split_side_by_sides`
   - `display_logic_from_question`
   - `split_respondents`
   - `create_response_column_dictionary`
     - `create_entry`
+  - `create_question_dictionary_from_qsf`
   - `create_panel_data`
   - `create_merged_response_column`
 
@@ -185,6 +188,7 @@ Finally, the results of gathering this data are then tabled in a data frame whic
   - `percent0`
   - `which_choices_have_text_entry`
   - `question_variable_to_choice_text`
+  - `generate_summary_stats`
   - `mc_single_answer_results`
   - `mc_multiple_answer_results`
   - `matrix_single_answer_results`
